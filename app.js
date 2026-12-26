@@ -132,10 +132,15 @@ const expiryLocal=String(
    code_valid_until:expiry.toISOString()
   });
   if(detailsError){
-   result.textContent='Pedido criado ('+order.id+'), mas os dados privados não foram salvos. Entre em contato com o suporte e informe este número.';
-   result.classList.add('error');
-   throw new Error('Falha ao salvar os dados privados: '+detailsError.message);
-  }
+  result.classList.add('error');
+  result.textContent =
+    'Erro ao salvar dados privados: ' + detailsError.message +
+    ' | Código: ' + (detailsError.code || 'N/A') +
+    ' | Pedido: ' + order.id;
+
+  console.error('Erro completo:', detailsError);
+  return;
+}
   result.classList.remove('error');
   result.textContent='Pedido enviado! Número: '+order.id+'. Status: aguardando análise manual.';
   cart=[];$('cartCount').textContent='0';renderCart();form.reset();$('checkoutHint').textContent='Pedido registrado. A equipe analisará os dados manualmente; nenhum pagamento foi processado por este formulário.';
