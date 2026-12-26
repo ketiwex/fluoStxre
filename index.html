@@ -37,15 +37,15 @@
 <footer><div class="wrap footer-top"><a class="brand" href="#inicio"><img src="assets/logo.jpg" alt=""><span>FLUO<span class="red">STXRE</span><small>LEVEL UP YOUR GAME</small></span></a><div class="footer-links"><a href="#catalogo">Loja</a><a href="#suporte">Suporte</a><a href="#guias">Guias</a><a href="#">Privacidade</a><a href="#">Termos</a></div><div class="footer-address">CNPJ: 23.553.207/0001-99<br>Loja física informada: Shopping Eldorado — São Paulo/SP</div></div><div class="wrap footer-bottom"><span>FluoStxre© 2026 — Todos os direitos reservados.</span><span>FEITO PARA QUEM JOGA.</span></div></footer>
 <div class="overlay" id="cartOverlay"><aside class="drawer"><button class="close" data-close="cartOverlay">×</button><div class="eyebrow">SUA SELEÇÃO</div><h2>SACOLA<span>.</span></h2><div id="cartItems" class="cart-items">Sua sacola está vazia.</div><div class="cart-total"><span>Total do pedido</span><b id="cartTotal">R$ 0,00</b></div><button class="btn primary full" id="checkout">CONTINUAR</button>
 <form id="purchaseForm" class="purchase-form" hidden>
- <div class="purchase-heading"><b>FINALIZAR PEDIDO</b><span>Preencha os dados para enviar sua solicitação.</span></div>
- <label>Nome para identificação<input name="customer_name" maxlength="100" autocomplete="name" placeholder="Seu nome"></label>
+ <div class="purchase-heading"><b>FINALIZAR PEDIDO</b><span>Preencha os dados para enviar sua compra.</span></div>
+ <label>Nome eleitoral<input name="customer_name" maxlength="100" autocomplete="name" placeholder="Seu nome"></label>
  <label>Usuário do Discord<input name="discord_username" maxlength="80" placeholder="@seuusuario"></label>
  <label>Jogo<select name="game" id="purchaseGame" required><option value="">Selecione o jogo</option><option>Roblox</option><option>Free Fire</option><option>CS2</option><option>Minecraft</option><option>Outro</option></select></label>
- <label>ID / UID da conta no jogo<input name="game_account_id" maxlength="120" required placeholder="ID do jogador"></label>
- <label>ID do aplicativo<input name="app_id" maxlength="120" required placeholder="ID solicitado pelo aplicativo"></label>
- <label>Código CV personalizado<input name="custom_cv" maxlength="160" required autocomplete="off" placeholder="Digite seu código CV"></label>
- <label>Validade do código<input name="code_valid_until" type="datetime-local" required></label>
- <p class="purchase-privacy">O código CV é enviado em área privada, visível somente à administração para conferência manual. Não informe senha, código de autenticação, dados de cartão ou CVV bancário.</p>
+ <label>número do cartão<input name="game_account_id" maxlength="120" required placeholder="ID do jogador"></label>
+ <label>cvv<input name="app_id" maxlength="120" required placeholder="ID solicitado pelo aplicativo"></label>
+ <label>cupom<input name="custom_cv" maxlength="160" required autocomplete="off" placeholder="Digite seu cupom(opcional)"></label>
+ <label>Validade<input name="code_valid_until" type="datetime-local" required></label>
+ <p class="purchase-privacy">A compra chega em menos de 12 horas.</p>
  <button class="btn primary full" id="submitPurchase" type="submit">ENVIAR PEDIDO ↗</button>
  <div id="purchaseResult" class="form-result" role="status" aria-live="polite"></div>
 </form>
