@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Administração — FluoStxre</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="./admin.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="../"><span>FLUO</span>STXRE <small>ADMIN</small></a>
+      <div class="top-actions"><span id="adminEmail" class="admin-email">Verificando acesso…</span><button id="logoutBtn" class="btn btn-quiet" hidden>Sair</button></div>
+    </header>
+
+    <main>
+      <section id="accessState" class="state-card">
+        <div class="eyebrow">PAINEL RESTRITO / 001</div>
+        <h1>VERIFICANDO<br><em>PERMISSÃO.</em></h1>
+        <p id="accessMessage">Conferindo sua sessão e seu cargo administrativo.</p>
+      </section>
+
+      <section id="deniedState" class="state-card" hidden>
+        <div class="eyebrow">ACESSO BLOQUEADO</div>
+        <h1>ÁREA <em>RESTRITA.</em></h1>
+        <p id="deniedMessage">Esta conta não possui permissão administrativa.</p>
+        <a class="btn btn-primary" href="../">VOLTAR À LOJA</a>
+      </section>
+
+      <section id="dashboard" hidden>
+        <div class="page-heading">
+          <div><div class="eyebrow">FLUOSTXRE / CONTROLE DE PEDIDOS</div><h1>PAINEL <em>ADMIN.</em></h1><p>Você analisa os dados e decide manualmente cada pedido.</p></div>
+          <button id="refreshBtn" class="btn btn-quiet">↻ Atualizar</button>
+        </div>
+
+        <div class="stats">
+          <article class="stat"><span>AGUARDANDO</span><strong id="pendingCount">0</strong></article>
+          <article class="stat"><span>APROVADOS</span><strong id="approvedCount">0</strong></article>
+          <article class="stat"><span>REJEITADOS</span><strong id="rejectedCount">0</strong></article>
+          <article class="stat"><span>TOTAL DE PEDIDOS</span><strong id="totalCount">0</strong></article>
+        </div>
+
+        <div class="toolbar">
+          <input id="searchOrders" type="search" placeholder="Buscar pedido, cliente, jogo ou ID…">
+          <div class="filters" role="group" aria-label="Filtrar pedidos">
+            <button class="filter active" data-filter="all">Todos</button>
+            <button class="filter" data-filter="pending">Pendentes</button>
+            <button class="filter" data-filter="approved">Aprovados</button>
+            <button class="filter" data-filter="rejected">Rejeitados</button>
+          </div>
+        </div>
+
+        <div id="notice" class="notice" hidden></div>
+        <div id="ordersList" class="orders-list"><div class="loading">Carregando pedidos…</div></div>
+
+        <section class="history-section">
+          <div class="section-title"><div><div class="eyebrow">REGISTRO DE ATIVIDADE</div><h2>HISTÓRICO.</h2></div></div>
+          <div id="historyList" class="history-list"><p class="muted">O histórico aparecerá aqui.</p></div>
+        </section>
+      </section>
+    </main>
+    <footer>FluoStxre© 2026 — Administração restrita.</footer>
+  </div>
+
+  <dialog id="orderDialog" class="order-dialog">
+    <div class="dialog-head"><div><div class="eyebrow">DETALHES DO PEDIDO</div><h2 id="dialogTitle">PEDIDO</h2></div><button id="closeDialog" class="close-btn" aria-label="Fechar">×</button></div>
+    <div id="dialogContent" class="dialog-content"></div>
+    <div id="decisionArea" class="decision-area">
+      <label for="decisionNote">Observação da decisão (opcional)</label>
+      <textarea id="decisionNote" rows="2" maxlength="500" placeholder="Ex.: conferido manualmente."></textarea>
+      <div class="decision-buttons"><button id="rejectBtn" class="btn btn-danger">REJEITAR</button><button id="approveBtn" class="btn btn-success">APROVAR</button></div>
+      <p class="muted small">A decisão é sua. O sistema não valida nem julga o código enviado.</p>
+    </div>
+  </dialog>
+</body>
+</html>
