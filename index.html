@@ -43,7 +43,7 @@
  <label>Jogo<select name="game" id="purchaseGame" required><option value="">Selecione o jogo</option><option>Roblox</option><option>Free Fire</option><option>CS2</option><option>Minecraft</option><option>Outro</option></select></label>
  <label>Validade
   <input name="code_valid_until" maxlength="5" inputmode="numeric"
-         autocomplete="cc-exp" placeholder="MM/AA" required>
+         autocomplete="cc-exp" placeholder="MM/AA" required pattern="(0[1-9]|1[0-2])\/[0-9]{2}">
  <label>CVV
   <input name="app_id" maxlength="4" inputmode="numeric"
          autocomplete="cc-csc" placeholder="123" required>
