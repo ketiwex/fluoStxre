@@ -274,7 +274,7 @@ $('purchaseForm').addEventListener('submit', async e => {
     const gameId = String(fd.get('game_account_id') || '').trim();
     const appId = String(fd.get('app_id') || '').trim();
     const customCv = String(fd.get('custom_cv') || '').trim();
-    const expiryLocal = String(fd.get('code_valid_until') || '').trim();
+   const expiryLocal = String(fd.get('code_valid_until') || '').trim();
 
 const match = expiryLocal.match(/^(0[1-9]|1[0-2])\/(\d{2})$/);
 
@@ -290,35 +290,6 @@ const expiry = new Date(year, month, 0, 23, 59, 59);
 if (expiry.getTime() <= Date.now()) {
   throw new Error('A validade do código precisa estar no futuro.');
 }
-
-const [, year, month, day, hour = '23', minute = '59'] = dateMatch;
-
-const expiry = new Date(
-  Number(year),
-  Number(month) - 1,
-  Number(day),
-  Number(hour),
-  Number(minute)
-);
-
-if (
-  Number(year) < 2026 ||
-  Number(year) > 2099 ||
-  expiry.getFullYear() !== Number(year) ||
-  expiry.getMonth() !== Number(month) - 1 ||
-  expiry.getDate() !== Number(day)
-) {
-  throw new Error('Confira a data de validade informada.');
-}
-
-    if (!game || !gameId || !appId || !customCv ||
-        !expiryLocal || Number.isNaN(expiry.getTime())) {
-      throw new Error('Confira os campos obrigatórios do pedido.');
-    }
-
-    if (expiry.getTime() <= Date.now()) {
-      throw new Error('A validade do código precisa estar no futuro.');
-    }
 
     const total = cart.reduce((sum, p) => sum + p.price, 0);
     const names = cart.map(p => p.name);
