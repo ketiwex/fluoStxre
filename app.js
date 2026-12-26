@@ -3,14 +3,14 @@ const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_HxFIK5xyMk5VhsRUpRIdgQ_60hkm3wP
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
 const products = [
-  {id:1,game:'Roblox',name:'Robux — pacote digital',desc:'Crédito para sua experiência Roblox.',symbol:'R$',original:25,price:20},
-  {id:2,game:'Free Fire',name:'100 diamantes',desc:'Pacote de diamantes Free Fire.',symbol:'FF',original:5,price:4},
-  {id:3,game:'Free Fire',name:'310 diamantes',desc:'Pacote de diamantes Free Fire.',symbol:'FF',original:15,price:12},
-  {id:4,game:'CS2',name:'Saldo para jogos',desc:'Produto demonstrativo de catálogo.',symbol:'CS2',original:50,price:40},
-  {id:5,game:'Minecraft',name:'Conteúdo Minecraft',desc:'Produto demonstrativo de catálogo.',symbol:'MC',original:30,price:24},
-  {id:6,game:'Roblox',name:'Gamepass',desc:'Produto digital demonstrativo.',symbol:'RBX',original:10,price:8},
-  {id:7,game:'CS2',name:'Item digital',desc:'Produto demonstrativo de catálogo.',symbol:'★',original:75,price:60},
-  {id:8,game:'Free Fire',name:'520 diamantes',desc:'Pacote de diamantes Free Fire.',symbol:'FF',original:25,price:20}
+  {id:1,game:'Free Fire',name:'Contas — pacote digital',desc:'Contas level 50-80, criadas entre 2019-2022.',symbol:'R$',original:255,price:154.99},
+  {id:2,game:'Free Fire',name:'100 diamantes',desc:'Pacote de diamantes Free Fire.',symbol:'FF',original:4.49,price:2.49},
+  {id:3,game:'Free Fire',name:'310 diamantes',desc:'Pacote de diamantes Free Fire.',symbol:'FF',original:11.99,price:7.99},
+  {id:4,game:'Free Fire',name:'520 diamantes',desc:'Pacote de diamantes Free Fire.',symbol:'FF',original:20.99,price:11.99},
+  {id:5,game:'Free Fire',name:'1050 diamantes',desc:'Pacote de diamantes Free Fire.',symbol:'FF',original:44.99,price:25.99},
+  {id:6,game:'Free Fire',name:'2180 diamantes',desc:'Pacote de diamantes Free Fire.',symbol:'FF',original:87.99,price:45.99},
+  {id:7,game:'Free Fire',name:'6000 diamantes',desc:'Pacote de diamantes Free Fire.',symbol:'FF',original:209.99,price:110.99},
+  {id:8,game:'Free Fire',name:'Conta com todos passes de elite',desc:'Pacote da FluoStxre©.',symbol:'FS©',original:550,price:399.99}
 ];
 
 let filter = 'Todos';
