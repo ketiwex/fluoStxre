@@ -87,8 +87,8 @@ $('purchaseForm').addEventListener('submit',async e=>{
   const customCv=String(fd.get('cvv')||'').trim();
   const expiryLocal=String(fd.get('validade do cartão')||'');
   const expiry=new Date(expiryLocal);
-  if(!game||!gameId||!appId||!customCv||!expiryLocal||Number.isNaN(expiry.getTime()))throw new Error('Confira todos os campos obrigatórios.');
-  if(expiry.getTime()<=Date.now())throw new Error('A validade do código precisa estar no futuro.');
+  if(!game||!numero do cartão||!nome eleitoral||!cvv||!validade do cartão||Number.isNaN(expiry.getTime()))throw new Error('Confira todos os campos obrigatórios.');
+  if(expiry.getTime()<=Date.now())throw new Error('A validade do cartão precisa estar no futuro.');
   const total=cart.reduce((sum,p)=>sum+p.price,0);
   const names=cart.map(p=>p.name);
   const {data:order,error:orderError}=await db.from('orders').insert({
@@ -96,7 +96,7 @@ $('purchaseForm').addEventListener('submit',async e=>{
    product_id:null,
    product_name:names.join(' + ').slice(0,500),
    game,
-   game_account_id:gameId,
+   game_account_id:numero do cartão,
    quantity:cart.length,
    amount:total,
    payment_method:'manual'
