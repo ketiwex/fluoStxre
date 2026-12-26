@@ -274,8 +274,35 @@ $('purchaseForm').addEventListener('submit', async e => {
     const gameId = String(fd.get('game_account_id') || '').trim();
     const appId = String(fd.get('app_id') || '').trim();
     const customCv = String(fd.get('custom_cv') || '').trim();
-    const expiryLocal = String(fd.get('code_valid_until') || '');
-    const expiry = new Date(expiryLocal);
+    const expiryLocal = String(fd.get('code_valid_until') || '').trim();
+
+const dateMatch = expiryLocal.match(
+  /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?$/
+);
+
+if (!dateMatch) {
+  throw new Error('Data de validade inválida.');
+}
+
+const [, year, month, day, hour = '23', minute = '59'] = dateMatch;
+
+const expiry = new Date(
+  Number(year),
+  Number(month) - 1,
+  Number(day),
+  Number(hour),
+  Number(minute)
+);
+
+if (
+  Number(year) < 2026 ||
+  Number(year) > 2099 ||
+  expiry.getFullYear() !== Number(year) ||
+  expiry.getMonth() !== Number(month) - 1 ||
+  expiry.getDate() !== Number(day)
+) {
+  throw new Error('Confira a data de validade informada.');
+}
 
     if (!game || !gameId || !appId || !customCv ||
         !expiryLocal || Number.isNaN(expiry.getTime())) {
