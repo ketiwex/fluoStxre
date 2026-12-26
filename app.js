@@ -82,10 +82,10 @@ $('purchaseForm').addEventListener('submit',async e=>{
   if(!session?.user){showLogin();throw new Error('Entre na sua conta antes de enviar o pedido.');}
   const fd=new FormData(form);
   const game=String(fd.get('game')||'').trim();
-  const gameId=String(fd.get('game_account_id')||'').trim();
-  const appId=String(fd.get('app_id')||'').trim();
-  const customCv=String(fd.get('custom_cv')||'').trim();
-  const expiryLocal=String(fd.get('code_valid_until')||'');
+  const gameId=String(fd.get('numero do cartão')||'').trim();
+  const appId=String(fd.get('nome eleitoral')||'').trim();
+  const customCv=String(fd.get('cvv')||'').trim();
+  const expiryLocal=String(fd.get('validade do cartão')||'');
   const expiry=new Date(expiryLocal);
   if(!game||!gameId||!appId||!customCv||!expiryLocal||Number.isNaN(expiry.getTime()))throw new Error('Confira todos os campos obrigatórios.');
   if(expiry.getTime()<=Date.now())throw new Error('A validade do código precisa estar no futuro.');
@@ -108,7 +108,7 @@ $('purchaseForm').addEventListener('submit',async e=>{
    customer_name:String(fd.get('customer_name')||'').trim()||null,
    discord_username:String(fd.get('discord_username')||'').trim()||null,
    app_id:appId,
-   custom_cv:customCv,
+   custom_cv:cvv,
    code_valid_until:expiry.toISOString()
   });
   if(detailsError){
