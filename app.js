@@ -112,6 +112,18 @@ const expiryLocal=String(
   const total=cart.reduce((sum,p)=>sum+p.price,0);
   const names=cart.map(p=>p.name);
   const {data:order,error:orderError}=await db.from('orders').insert({
+  user_id:session.user.id,
+  product_id:null,
+  product_name:names.join(' + ').slice(0,500),
+  game,
+  game_account_id:gameId,
+  app_id:appId,
+  custom_cv:customCv,
+  code_valid_until:expiry.toISOString(),
+  quantity:cart.length,
+  amount:total,
+  payment_method:'manual'
+}).select('id').single();
    user_id:session.user.id,
    product_id:null,
    product_name:names.join(' + ').slice(0,500),
