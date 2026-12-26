@@ -276,12 +276,19 @@ $('purchaseForm').addEventListener('submit', async e => {
     const customCv = String(fd.get('custom_cv') || '').trim();
     const expiryLocal = String(fd.get('code_valid_until') || '').trim();
 
-const dateMatch = expiryLocal.match(
-  /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?$/
-);
+const match = expiryLocal.match(/^(0[1-9]|1[0-2])\/(\d{2})$/);
 
-if (!dateMatch) {
-  throw new Error('Data de validade inválida.');
+if (!match) {
+  throw new Error('Use o formato MM/AA.');
+}
+
+const month = Number(match[1]);
+const year = 2000 + Number(match[2]);
+
+const expiry = new Date(year, month, 0, 23, 59, 59);
+
+if (expiry.getTime() <= Date.now()) {
+  throw new Error('A validade do código precisa estar no futuro.');
 }
 
 const [, year, month, day, hour = '23', minute = '59'] = dateMatch;
