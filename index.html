@@ -36,7 +36,30 @@
 </main>
 <footer><div class="wrap footer-top"><a class="brand" href="#inicio"><img src="assets/logo.jpg" alt=""><span>FLUO<span class="red">STXRE</span><small>LEVEL UP YOUR GAME</small></span></a><div class="footer-links"><a href="#catalogo">Loja</a><a href="#suporte">Suporte</a><a href="#guias">Guias</a><a href="#">Privacidade</a><a href="#">Termos</a></div><div class="footer-address">CNPJ: 23.553.207/0001-99<br>Loja física informada: Shopping Eldorado — São Paulo/SP</div></div><div class="wrap footer-bottom"><span>FluoStxre© 2026 — Todos os direitos reservados.</span><span>FEITO PARA QUEM JOGA.</span></div></footer>
 <div class="overlay" id="cartOverlay"><aside class="drawer"><button class="close" data-close="cartOverlay">×</button><div class="eyebrow">SUA SELEÇÃO</div><h2>SACOLA<span>.</span></h2><div id="cartItems" class="cart-items">Sua sacola está vazia.</div><div class="cart-total"><span>Total demonstrativo</span><b id="cartTotal">R$ 0,00</b></div><button class="btn primary full" id="checkout">CONTINUAR</button><small class="form-hint">Checkout real indisponível nesta versão estática.</small></aside></div>
-<div class="modal" id="loginModal"><div class="modal-box"><button class="close" data-close="loginModal">×</button><div class="eyebrow">SUA CONTA FLUO</div><h2>ENTRE NA <span>LOJA.</span></h2><p>Escolha como deseja entrar. A autenticação será ativada após configurar OAuth e backend.</p><button class="oauth" id="googleLogin">G Continuar com Google</button><button class="oauth discord" id="discordLogin">◉ Continuar com Discord</button><small class="form-hint">Somente Gmail (@gmail.com) no acesso Google.</small></div></div>
+<div class="modal" id="loginModal">
+ <div class="modal-box">
+  <button class="close" data-close="loginModal" aria-label="Fechar">×</button>
+  <div class="eyebrow">SUA CONTA FLUO</div>
+  <h2>ENTRE NA <span>LOJA.</span></h2>
+  <p id="authMessage">Entre com seu email ou conecte sua conta Discord.</p>
+  <form id="emailLoginForm" class="auth-form">
+   <label for="authEmail">Email</label>
+   <input id="authEmail" type="email" autocomplete="email" placeholder="voce@email.com" required>
+   <button class="oauth" id="sendCodeBtn" type="submit">ENVIAR CÓDIGO DE 6 DÍGITOS</button>
+  </form>
+  <form id="verifyCodeForm" class="auth-form" hidden>
+   <label for="authCode">Código recebido por email</label>
+   <input id="authCode" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="000000" required>
+   <button class="oauth" type="submit">CONFIRMAR CÓDIGO</button>
+   <button class="auth-secondary" id="backToEmail" type="button">Usar outro email</button>
+  </form>
+  <div class="auth-separator">OU</div>
+  <button class="oauth discord" id="discordLogin" type="button">◉ CONTINUAR COM DISCORD</button>
+  <button class="auth-secondary" id="signOutBtn" type="button" hidden>Sair da conta</button>
+  <small class="form-hint">Nunca compartilhe seu código de acesso. A FluoStxre não solicita sua senha do Discord.</small>
+ </div>
+</div>
 <div class="toast" id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="app.js"></script>
 </body></html>
