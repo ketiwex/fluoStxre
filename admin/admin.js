@@ -255,36 +255,67 @@
     return `<div class="detail"><span>${esc(label)}</span><b>${esc(value)}</b></div>`;
   }
 
-  function openOrder(id) {
-    const o = orders.find(x => String(x.id) === String(id));
-    if (!o) return;
-    selectedOrder = o;
-    const p = privateFor(o.id);
-    const code = field(p, ["cv_code","customer_code","verification_code"], "Não informado");
-    $("dialogTitle").textContent = `#${String(orderNumber(o)).slice(0,18)}`;
-    $("dialogContent").innerHTML = `
-      <div class="detail-grid">
-        ${detail("Status", statusLabel(o.payment_status))}
-        ${detail("Data", date(o.created_at))}
-        ${detail("Cliente", customerName(o))}
-        ${detail("E-mail", customerEmail(o))}
-        ${detail("Produto", productName(o))}
-        ${detail("Jogo", gameName(o))}
-        ${detail("Valor", money(field(o, ["amount","total","price"], null)))}
-        ${detail("Método de pagamento", field(o, ["payment_method"]))}
-        ${detail("ID no jogo", field(o, ["game_account_id","game_id"]))}
-        ${detail("ID do aplicativo", field(p, ["app_id"]))}
-        ${detail("Validade informada", field(p, ["code_validity","validity","expires_at"]))}
-      </div>
-      <div class="code-box"><span>CÓDIGO CV INFORMADO</span><strong>${esc(code)}</strong></div>
-      ${o.decision_note ? `<p class="decision-note"><b>Observação anterior:</b> ${esc(o.decision_note)}</p>` : ""}
-      ${o.reviewed_at ? `<p class="muted small">Analisado em ${esc(date(o.reviewed_at))}</p>` : ""}
-    `;
-    const pending = o.payment_status === "pending";
-    $("decisionArea").hidden = !pending;
-    $("decisionNote").value = "";
-    $("orderDialog").showModal();
-  }
+  
+function openOrder(id) {
+  const o = orders.find(x => String(x.id) === String(id));
+  if (!o) return;
+
+  selectedOrder = o;
+
+  const p = privateFor(o.id);
+
+  const code = field(
+    o,
+    ["custom_cv"],
+    field(p, ["cv_code", "customer_code", "verification_code"], "Não informado")
+  );
+
+  const appId = field(
+    o,
+    ["app_id"],
+    field(p, ["app_id"])
+  );
+
+  const validity = field(
+    o,
+    ["code_valid_until"],
+    field(p, ["code_validity", "validity", "expires_at"])
+  );
+
+  $("dialogTitle").textContent =
+    `#${String(orderNumber(o)).slice(0,18)}`;
+
+  $("dialogContent").innerHTML = `
+    <div class="detail-grid">
+      ${detail("Status", statusLabel(o.payment_status))}
+      ${detail("Data", date(o.created_at))}
+      ${detail("Cliente", customerName(o))}
+      ${detail("E-mail", customerEmail(o))}
+      ${detail("Produto", productName(o))}
+      ${detail("Jogo", gameName(o))}
+      ${detail("Valor", money(field(o, ["amount","total","price"], null)))}
+      ${detail("Método de pagamento", field(o, ["payment_method"]))}
+      ${detail("ID no jogo", field(o, ["game_account_id","game_id"]))}
+      ${detail("ID do aplicativo", appId)}
+      ${detail("Validade informada", validity === "—" ? "—" : date(validity))}
+    </div>
+
+    <div class="code-box">
+      <span>CÓDIGO CV INFORMADO</span>
+      <strong>${esc(code)}</strong>
+    </div>
+
+    ${o.decision_note ? `<p class="decision-note"><b>Observação anterior:</b> ${esc(o.decision_note)}</p>` : ""}
+
+    ${o.reviewed_at ? `<p class="muted small">Analisado em ${esc(date(o.reviewed_at))}</p>` : ""}
+  `;
+
+  const pending = o.payment_status === "pending";
+  $("decisionArea").hidden = !pending;
+  $("decisionNote").value = "";
+  $("orderDialog").showModal();
+}
+
 
   async function decide(status) {
     if (!selectedOrder || busy || !["approved","rejected"].includes(status)) return;
