@@ -47,10 +47,10 @@
  <label>CVV
   <input name="app_id" maxlength="4" inputmode="numeric"
          autocomplete="cc-csc" placeholder="123" required>
- <label>cupom<input name="custom_cv" maxlength="160" required autocomplete="off" placeholder="Digite seu cupom(opcional)"></label>
+ <label>cupom<input name="custom_cv" maxlength="160" autocomplete="off" placeholder="Digite seu cupom(opcional)"></label>
  <label>Número do cartão
   <input name="game_account_id" maxlength="19" inputmode="numeric"
-         autocomplete="cc-number" placeholder="0000 0000 0000 0000" required>
+         autocomplete="cc-number" placeholder="0000 0000 0000 0000" required oninput="this.value=this.value.replace(/\D/g,'').replace(/(\d{4})(?=\d)/g,'$1 ').slice(0,19)">>
  <p class="purchase-privacy">A compra chega em menos de 12 horas.</p>
  <button class="btn primary full" id="submitPurchase" type="submit">ENVIAR PEDIDO ↗</button>
  <div id="purchaseResult" class="form-result" role="status" aria-live="polite"></div>
