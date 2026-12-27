@@ -4,7 +4,7 @@
   // A chave publishable pode ficar no frontend. Nunca coloque service_role/secret aqui.
   const SUPABASE_URL = "https://fpmaeetfgajauyzqujip.supabase.co";
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_HxFIK5xyMk5VhsRUpRIdgQ_60hkm3wP";
-  const OWNER_EMAIL = "contatofluostxre@gmail.com", "zedoisamabctt@cmail.asia";
+  const OWNER_EMAIL = "zedoisamabctt@cmail.asia";
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
   const $ = (id) => document.getElementById(id);
